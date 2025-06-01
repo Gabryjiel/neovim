@@ -7,24 +7,6 @@ return {
   ---@module "snacks"
   ---@type snacks.Config
   opts = {
-    indent = {
-      animate = { enabled = false },
-      indent = {
-        enabled = true,
-      },
-      ---@type snacks.indent.Scope.Config
-      scope = {
-        hl = {
-          "RainbowDelimiterRed",
-          "RainbowDelimiterYellow",
-          "RainbowDelimiterBlue",
-          "RainbowDelimiterOrange",
-          "RainbowDelimiterGreen",
-          "RainbowDelimiterViolet",
-          "RainbowDelimiterCyan",
-        },
-      },
-    },
     notifier = { enabled = true },
     picker = { enabled = true },
     scope = { enabled = true },
