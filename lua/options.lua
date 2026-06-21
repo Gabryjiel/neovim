@@ -1,10 +1,12 @@
 vim.opt.number = true
 vim.opt.signcolumn = "yes"
 vim.opt.relativenumber = true
+
 vim.opt.colorcolumn = "81,121"
 vim.opt.wrap = false
 vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 vim.opt.mouse = "a"
+vim.o.winborder = "rounded"
 
 -- tabs & indent
 vim.o.tabstop = 2

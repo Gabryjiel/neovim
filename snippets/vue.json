@@ -1,0 +1,17 @@
+{
+  "vue3cmp": {
+    "prefix": "vue3",
+    "body": [
+      "<script lang=\"ts\" setup>",
+      "",
+      "</script>",
+      "",
+      "<template>",
+      "\t<div></div>",
+      "</template>",
+      "",
+      "<style scoped>",
+      "</style>"
+    ]
+  }
+}

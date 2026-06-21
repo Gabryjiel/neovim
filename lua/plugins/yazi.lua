@@ -1,0 +1,13 @@
+vim.g.loaded_netrwPlugin = 1
+
+local yazi = require("yazi")
+
+yazi.setup({
+  open_for_directories = true,
+  keymaps = {
+    show_help = "<f1>",
+  },
+})
+
+vim.keymap.set("n", "-", "<cmd>Yazi<cr>", { desc = "Open yazi at current file" })
+vim.keymap.set("n", "<leader>yy", "<cmd>Yazi cwd<cr>", { desc = "Open yazi at cwd" })

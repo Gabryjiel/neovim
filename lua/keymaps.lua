@@ -2,6 +2,10 @@ vim.g.mapleader = " "
 
 vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 
+-- Add empty lines -- https://www.reddit.com/r/neovim/comments/10kah18/comment/j5pwppw
+vim.keymap.set("n", "gO", "<Cmd>call append(line('.') - 1, repeat([''], v:count1))<CR>")
+vim.keymap.set("n", "go", "<Cmd>call append(line('.'),     repeat([''], v:count1))<CR>")
+
 -- Remap for dealing with word wrap
 vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
@@ -11,8 +15,6 @@ vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Go to previous dia
 vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next diagnostic message" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
 vim.keymap.set("n", "<leader>Q", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
-
-vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, { desc = "Rename" })
 
 -- Disable arrow keys
 for _, mode in pairs({ "n", "i", "v", "x" }) do
@@ -35,6 +37,8 @@ vim.keymap.set("n", "<leader>tn", "<cmd>tabn<CR>", { desc = "Go to next tab" }) 
 vim.keymap.set("n", "<leader>tp", "<cmd>tabp<CR>", { desc = "Go to previous tab" }) --  go to previous tab
 vim.keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new tab" }) --  move current buffer to new tab
 
+vim.keymap.set("t", "<Esc", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+
 vim.keymap.set(
   "n",
   "<leader>hl",
@@ -48,6 +52,7 @@ vim.keymap.set(
   (function()
     local buf, win = nil, nil
     local was_insert = true
+    ---@return vim.api.keyset.win_config
     local cfg = function()
       return {
         relative = "editor",
@@ -78,3 +83,22 @@ vim.keymap.set(
   end)(),
   { desc = "Toggle float terminal" }
 )
+
+-- Harpoon with args
+vim.keymap.set("n", "<leader>aa", function()
+  vim.cmd("argadd %")
+  vim.cmd("argdedup")
+end, { desc = "Add file to argument list" })
+
+vim.keymap.set("n", "<leader>ad", function() vim.cmd("argd") end, { desc = "Delete file from argument list" })
+vim.keymap.set("n", "<leader>ac", function() vim.cmd.args() end, { desc = "Print arg list" })
+vim.keymap.set("n", "<leader>az", function() vim.cmd("silent! " .. vim.v.count .. "argument") end)
+
+vim.keymap.set("n", "<leader>as", function()
+  vim.ui.select(vim.fn.argv(), {}, function(choice) vim.cmd("e " .. choice) end)
+end, { desc = "Select file from argument list" })
+
+vim.keymap.set("n", "<C-h>", function() vim.cmd("silent! 1argument") end, { desc = "Go to 1st file in argument list" })
+vim.keymap.set("n", "<C-j>", function() vim.cmd("silent! 2argument") end, { desc = "Go to 2nd file in argument list" })
+vim.keymap.set("n", "<C-k>", function() vim.cmd("silent! 3argument") end, { desc = "Go to 3rd file in argument list" })
+vim.keymap.set("n", "<C-l>", function() vim.cmd("silent! 4argument") end, { desc = "Go to 4th file in argument list" })
