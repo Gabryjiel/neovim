@@ -22,7 +22,8 @@ vim.lsp.enable({
   "stylua",
   "taplo",
   "tinymist",
-  "ts_ls",
+  -- "ts_ls",
+  "tsgo",
   "vue_ls",
 })
 

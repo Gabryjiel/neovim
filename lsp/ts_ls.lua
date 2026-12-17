@@ -74,8 +74,8 @@
 --- Otherwise, attach at PROJECT ROOT, or the cwd if not found.
 
 local vue_language_server_path = vim.fn.expand("$MASON/packages")
-  .. "/vue-language-server"
-  .. "/node_modules/@vue/language-server"
+    .. "/vue-language-server"
+    .. "/node_modules/@vue/language-server"
 local vue_plugin = {
   name = "@vue/typescript-plugin",
   location = vue_language_server_path,
@@ -86,7 +86,14 @@ local vue_plugin = {
 ---@type vim.lsp.Config
 return {
   init_options = { hostInfo = "neovim", plugins = { vue_plugin } },
-  cmd = { "typescript-language-server", "--stdio" },
+  cmd = function(dispatchers, config)
+    local cmd = "tsc"
+    if (config or {}).root_dir then
+      local local_cmd = vim.fs.joinpath(config.root_dir, "node_modules/.bin", cmd)
+      if vim.fn.executable(local_cmd) == 1 then cmd = local_cmd end
+    end
+    return vim.lsp.rpc.start({ cmd, "--stdio" }, dispatchers)
+  end,
   filetypes = {
     "javascript",
     "javascriptreact",
@@ -102,7 +109,7 @@ return {
     local root_markers = { "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock" }
     -- Give the root markers equal priority by wrapping them in a table
     root_markers = vim.fn.has("nvim-0.11.3") == 1 and { root_markers, { ".git" } }
-      or vim.list_extend(root_markers, { ".git" })
+        or vim.list_extend(root_markers, { ".git" })
     -- exclude deno
     local deno_root = vim.fs.root(bufnr, { "deno.json", "deno.jsonc" })
     local deno_lock_root = vim.fs.root(bufnr, { "deno.lock" })
